@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101619" />
+  <title>NEON COAST — Open World Drive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="world" aria-label="Open world driving game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Coast home"><span class="brand-mark">N</span><span>NEON<span class="brand-light">COAST</span><small>OPEN WORLD / 01</small></span></a>
+      <div class="district"><span class="live-dot"></span><span id="districtName">MARINA DISTRICT</span><i>—</i><span id="weatherName">CLEAR</span></div>
+      <div class="top-actions"><button class="icon-btn" id="soundBtn" title="Toggle sound">♫</button><button class="icon-btn" id="settingsBtn" title="Settings">☼</button><div class="profile"><span class="avatar-mini" id="profileAvatar">A</span><span><b id="profileName">AARAV</b><small>LEVEL 04</small></span><span class="chevron">⌄</span></div></div>
+    </header>
+    <section class="mission-card glass">
+      <div class="eyebrow"><span class="eyebrow-line"></span> TODAY'S DRIVE <span class="eyebrow-muted">01 / 03</span></div>
+      <h1>Coastal<br><em>cruise.</em></h1>
+      <p>Take the long way home.<br>Discover something new.</p>
+      <div class="mission-progress"><div><span>ROUTE DISCOVERED</span><b id="distanceRead">0.0 <small>KM</small></b></div><div class="progress-track"><i id="missionProgress"></i></div></div>
+      <button class="mission-button" id="routeBtn"><span>◎</span> SET DESTINATION <b>↗</b></button>
+    </section>
+    <section class="map-card glass" id="mapCard">
+      <div class="map-top"><span>WORLD MAP</span><button id="expandMap" aria-label="Expand map">↗</button></div>
+      <canvas id="minimap" width="230" height="150"></canvas>
+      <div class="map-footer"><span><i class="map-dot"></i> YOU ARE HERE</span><span id="mapCoords">18° 55' N</span></div>
+    </section>
+    <section class="vehicle-card glass" id="vehicleCard">
+      <div class="vehicle-image"><div class="vehicle-glow"></div><div class="car-silhouette">▰</div><span class="vehicle-tag">YOUR RIDE</span><span class="vehicle-count">01 <i>/ 08</i></span></div>
+      <div class="vehicle-info"><div><span class="vehicle-make">NISSAN</span><h2>Silvia S15</h2></div><div class="vehicle-stat"><span>POWER</span><b>247 <small>HP</small></b></div></div>
+      <div class="vehicle-spec"><span><i>◈</i> RWD</span><span><i>◷</i> 6-SPEED</span><span><i>◉</i> SPORT</span></div>
+      <button class="garage-button" id="garageBtn">GARAGE <span>↗</span></button>
+    </section>
+    <section class="character-switch glass"><span class="switch-label">CREW <i>·</i> SWITCH</span><div class="crew-list" id="crewList"></div></section>
+    <div class="location-tag"><span class="location-cross">⌖</span><span><b id="locationName">MARINA PROMENADE</b><small>WEST COAST · 12:48 PM</small></span></div>
+    <div class="speed-panel glass"><div class="speed-number"><span id="speedValue">000</span><small>KM/H</small></div><div class="speed-meta"><span><i class="engine-dot"></i> ENGINE ON</span><span id="gearValue">D <b>01</b></span></div><div class="speed-bar"><i id="speedBar"></i></div></div>
+    <div class="control-hint"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><small>DRIVE</small><span class="hint-divider"></span><span class="key wide">SPACE</span><small>HANDBRAKE</small><span class="hint-divider"></span><span class="key wide">E</span><small>INTERACT</small></div>
+    <button class="map-open glass" id="mapToggle"><span>⌖</span> MAP <small>M</small></button>
+    <div class="toast" id="toast"></div>
+    <div class="modal-backdrop" id="modalBackdrop"><div class="modal glass" id="modal"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+    <div class="start-screen" id="startScreen"><div class="start-mark">N<span>C</span></div><div class="start-kicker">A WORLD OF YOUR OWN</div><h2>Find your<br><em>own pace.</em></h2><p>City lights, open roads, nowhere to be.<br>Your story starts at the coast.</p><button id="startBtn">START DRIVING <span>→</span></button><small>WASD TO DRIVE &nbsp;·&nbsp; E TO EXPLORE &nbsp;·&nbsp; M FOR MAP</small></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
